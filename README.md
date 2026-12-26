@@ -38,6 +38,7 @@ It has learned how documentation looks. It has not learned to make sense, which 
 | Model | 4 layers, 4 attention heads, shared input and output weights | [`model.py`](minigpt/model.py) |
 | Fast generation | Remembers past keys and values, so each new token is cheap | [`model.py`](minigpt/model.py) |
 | Data | Whole files are kept for validation, so no text is shared | [`data.py`](minigpt/data.py) |
+| Demo | Runs the trained model with NumPy alone, tested against PyTorch | [`numpy_model.py`](minigpt/numpy_model.py) |
 | Training | AdamW, warm-up, cosine decay and gradient clipping | [`train.py`](train.py) |
 
 ## Run it
@@ -46,6 +47,7 @@ It has learned how documentation looks. It has not learned to make sense, which 
 pip install -r requirements.txt
 python train.py --steps 3000
 python generate.py "Return the"
+streamlit run demo/app.py    # interactive demo
 pytest -q
 ```
 

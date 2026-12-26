@@ -1,6 +1,8 @@
+import numpy as np
 import torch
 
 from minigpt.model import GPT, Config
+from minigpt.numpy_model import NumpyGPT, export
 from minigpt.tokenizer import Tokenizer
 
 SMALL = Config(vocab=64, context=16, layers=2, heads=2, width=32, dropout=0.0)
@@ -49,3 +51,17 @@ def test_model_can_learn():
         loss.backward()
         optimizer.step()
     assert loss.item() < 0.2
+
+
+def test_numpy_version_matches_pytorch(tmp_path):
+    torch.manual_seed(0)
+    model = GPT(SMALL).eval()
+    export(model, tmp_path / "m.npz")
+    light = NumpyGPT(tmp_path / "m.npz")
+    ids = torch.randint(64, (12,))
+    expected = model(ids[None])[0][0].detach().numpy()
+    whole, _ = light.logits(ids.tolist())
+    first, cache = light.logits(ids[:7].tolist())
+    rest, _ = light.logits(ids[7:].tolist(), cache)
+    assert np.allclose(whole, expected, atol=5e-3)
+    assert np.allclose(np.concatenate([first, rest]), expected, atol=5e-3)

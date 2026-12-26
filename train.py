@@ -8,6 +8,7 @@ import torch
 
 from minigpt.data import load
 from minigpt.model import GPT, Config
+from minigpt.numpy_model import export
 from minigpt.tokenizer import Tokenizer
 
 
@@ -79,6 +80,7 @@ def main():
             if current < best:
                 best = current
                 torch.save({"config": vars(model.config), "weights": model.state_dict()}, out / "model.pt")
+                export(model, out / "model.npz")
     result = {"parameters": size, "steps": args.steps, "bigram_loss": round(baseline, 3),
               "validation_loss": round(best, 3), "bigram_perplexity": round(math.exp(baseline), 1),
               "perplexity": round(math.exp(best), 1), "seconds": round(time.time() - started), "history": history}

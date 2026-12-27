@@ -8,6 +8,8 @@ A small GPT built from scratch in PyTorch: the tokenizer, the attention, the tra
 
 It has 940,800 parameters and trains in under three minutes on a MacBook Air.
 
+**[Try it live](https://sulemanliaqat17-maker-mini-gpt-demoapp-dgsbou.streamlit.app)**. If it is asleep, press the button and give it a minute to wake up.
+
 ## Results
 
 Trained on the documentation inside Python's standard library, and scored on files it never saw:
